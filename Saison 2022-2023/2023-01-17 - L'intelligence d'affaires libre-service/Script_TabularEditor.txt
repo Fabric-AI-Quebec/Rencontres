@@ -1,0 +1,20 @@
+// Loop through all measures in the model:
+foreach(var m in Model.AllMeasures) {
+    // Write In description the DAX expression used and translations
+    m.Description = 
+   // DAX Formula
+   "DAX Code: " + m.Expression +
+    Environment.NewLine +
+   // English Name
+    "EN Name: " + m.TranslatedNames["en-US"] +
+    Environment.NewLine + 
+   // French Name
+    "FR Name: " + m.TranslatedNames["fr-FR"]
+    ;
+
+   // Write description in all translations
+    foreach(var c in Model.Cultures) {
+        m.TranslatedDescriptions[c] = m.Description
+        ;
+    }
+}
